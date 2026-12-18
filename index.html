@@ -1286,13 +1286,7 @@
     }
 
     /* Theory & Anatomy Tab */
-    function renderTheory() {if (typeof THEORY_FIGURES === "undefined") var THEORY_FIGURES = [];
-if (typeof THEORY_PRINCIPLES === "undefined") var THEORY_PRINCIPLES = [];
-if (typeof POSTURE_DEVIATIONS === "undefined") var POSTURE_DEVIATIONS = [];
-if (typeof PELVIC_LANDMARKS === "undefined") var PELVIC_LANDMARKS = [];
-if (typeof CUES_LIBRARY === "undefined") var CUES_LIBRARY = [];
-if (typeof JOINT_MUSCLE_MAP === "undefined") var JOINT_MUSCLE_MAP = [];
-if (typeof HIGH_RISK_SAFETY === "undefined") var HIGH_RISK_SAFETY = { warning_title: "", description: "", exercises: [] };
+    function renderTheory() {
       // 1. Key Figures
      document.getElementById("theory-figures-grid").innerHTML = (typeof THEORY_FIGURES !== "undefined" ? THEORY_FIGURES : []).map(fig => ` `
         <article class="theory-card">
