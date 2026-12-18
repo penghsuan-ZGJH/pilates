@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皮拉提斯解剖學｜互動動作圖鑑與教學排課</title>
+  <style>
+    :root {
+      --bg: #f8f6f0;
+      --surface: #ffffff;
+      --surface-alt: #f2efe7;
+      --border: #e3ded2;
+      --border-strong: #cfc8b8;
+      --text: #1c2422;
+      --text-muted: #5a6561;
+      --primary: #1f544e;
+      --primary-hover: #17403b;
+      --primary-soft: #e6f0ee;
+      --accent: #c35a34;
+      --accent-soft: #fbeee9;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow-sm: 0 1px 3px rgba(28, 36, 34, 0.06);
+      --shadow-md: 0 6px 20px rgba(28, 36, 34, 0.08);
+      --shadow-lg: 0 18px 45px rgba(15, 23, 22, 0.22);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Noto Serif TC", "PMingLiU", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.6; }
+    button, input, select { font-family: inherit; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #2b756c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 1px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .badge-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 340px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-wrap input:focus { border-color: var(--primary); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 16px;
+      display: none;
+      padding: 2px 5px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Filters Panel */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .filters-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .filter-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .muscle-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      align-items: center;
+    }
+    .muscle-chips-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+    .chip {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .safety-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+      user-select: none;
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Exercise Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .ex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .ex-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .ex-thumb {
+      position: relative;
+      height: 210px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .ex-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .ex-card:hover .ex-thumb img { transform: scale(1.02); }
+    .ex-page-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(28, 36, 34, 0.78);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .ex-warn-tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+    .ex-zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .ex-thumb:hover .ex-zoom-hint { opacity: 1; }
+
+    .ex-body {
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .ex-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+    .pill-level-基礎 { background: #e6f4ea; color: #1e6b3a; }
+    .pill-level-中等 { background: #e8f0fe; color: #1a56db; }
+    .pill-level-進階 { background: #fce8e6; color: #b91c1c; }
+    .pill-dir { background: var(--primary-soft); color: var(--primary); }
+
+    .ex-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .ex-title:hover { color: var(--primary); }
+    .ex-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: -4px;
+    }
+    .ex-muscles-preview {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ex-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    .ex-actions .btn { flex: 1; justify-content: center; }
+
+    /* Theory Section */
+    .theory-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .theory-block {
+      margin-bottom: 28px;
+    }
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary);
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .theory-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .theory-card h3 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .theory-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+    .theory-fig-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      padding: 6px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .theory-fig-box img {
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+    }
+    .theory-fig-cap {
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Joint-Muscle Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table.joint-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    table.joint-table th, table.joint-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.joint-table th {
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+    }
+    .muscle-link {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin: 2px 3px 2px 0;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .muscle-link:hover { border-color: var(--accent); }
+
+    /* Program Builder */
+    .planner-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .planner-layout { grid-template-columns: 1fr; }
+    }
+    .planner-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .program-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      background: var(--bg);
+    }
+    .program-item img {
+      width: 72px;
+      height: 54px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .program-item-info { flex: 1; min-width: 0; }
+    .program-item-title { font-weight: 700; font-size: 14px; cursor: pointer; }
+    .program-item-meta { font-size: 12px; color: var(--text-muted); }
+    .bar-row { margin-bottom: 8px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; }
+    .bar-track { height: 8px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+    /* Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 22, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--surface);
+      width: 100%;
+      max-width: 1120px;
+      max-height: 92vh;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-alt);
+    }
+    .modal-header h2 { margin: 0; font-size: 19px; color: var(--primary); }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 880px) {
+      .modal-body { grid-template-columns: 1fr; }
+    }
+    .modal-figure-panel {
+      position: sticky;
+      top: 0;
+      align-self: start;
+    }
+    .modal-figure-frame {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+    }
+    .modal-figure-frame img {
+      max-width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+    }
+    .detail-section { margin-bottom: 16px; }
+    .detail-section h4 {
+      margin: 0 0 6px 0;
+      font-size: 14px;
+      color: var(--primary);
+      border-left: 3px solid var(--primary);
+      padding-left: 8px;
+    }
+    .detail-section ul, .detail-section ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14px;
+    }
+    .detail-section li { margin-bottom: 5px; }
+    .callout-box {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .callout-warn { background: var(--danger-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+    .callout-imagery { background: var(--primary-soft); border: 1px solid #cce0dd; color: #133b36; }
+    .callout-note { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); white-space: pre-line; }
+
+    /* Zoomable Lightbox */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(12, 18, 17, 0.94);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox-backdrop.open { display: flex; }
+    .lightbox-toolbar {
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .lightbox-stage {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      position: relative;
+    }
+    .lightbox-stage.dragging { cursor: grabbing; }
+    .lightbox-stage img {
+      max-width: 92vw;
+      max-height: 84vh;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .topbar, .filters-card, .toolbar-meta, .no-print { display: none !important; }
+      body { background: #fff; }
+      .view-section { display: block !important; }
+      #view-exercises, #view-theory { display: none !important; }
+      #view-planner { display: block !important; }
+      .planner-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">PA</div>
+        <div>
+          <h1>皮拉提斯解剖學｜互動圖鑑</h1>
+          <p>第 1–3 章理論基礎 · 第 4–9 章 46 式地板動作 · 教學排課</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="主導覽">
+        <button class="nav-tab active" data-tab="exercises">動作圖鑑 <span class="badge-count" id="tab-count-ex">46</span></button>
+        <button class="nav-tab" data-tab="theory">理論與解剖圖庫</button>
+        <button class="nav-tab" data-tab="planner">我的排課表 <span class="badge-count" id="tab-count-plan">0</span></button>
+      </nav>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input id="global-search" type="text" placeholder="搜尋動作、肌群（如：腹橫肌、Teaser）…" />
+        <button class="search-clear" id="search-clear" title="清除搜尋">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: EXERCISES -->
+    <section id="view-exercises" class="view-section active">
+      <div class="filters-card">
+        <div class="filters-row">
+          <div class="filter-group">
+            <label for="f-chapter">章節</label>
+            <select id="f-chapter"><option value="">全部章節 (第 4–9 章)</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="f-level">難度程度</label>
+            <select id="f-level"><option value="">全部難度</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="f-direction">主要動作方向</label>
+            <select id="f-direction"><option value="">全部方向</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="f-role">課程角色</label>
+            <select id="f-role"><option value="">全部角色</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="f-category">動作分類</label>
+            <select id="f-category"><option value="">全部分類</option></select>
+          </div>
+        </div>
+        <div class="muscle-chips" id="muscle-chips">
+          <span class="muscle-chips-label">肌群快篩：</span>
+        </div>
+      </div>
+
+      <div class="toolbar-meta">
+        <div>顯示 <strong id="result-count">46</strong> / 46 個動作 <span id="active-filter-hint"></span></div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label class="safety-toggle">
+            <input type="checkbox" id="f-safe-only" />
+            <span>🛡️ 安全模式（隱藏有禁忌／高風險警示動作）</span>
+          </label>
+          <button class="btn btn-sm" id="btn-reset-filters">重設篩選</button>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="exercises-grid"></div>
+    </section>
+
+    <!-- TAB 2: THEORY & ANATOMY -->
+    <section id="view-theory" class="view-section">
+      <div class="theory-nav">
+        <a href="#sec-figures" class="btn btn-sm">🖼️ 重點解剖圖庫 (6)</a>
+        <a href="#sec-principles" class="btn btn-sm">🌬️ 六大原則與呼吸法</a>
+        <a href="#sec-posture" class="btn btn-sm">🧍 站姿評估與骨盆標記</a>
+        <a href="#sec-cues" class="btn btn-sm">💬 13 大教學口令</a>
+        <a href="#sec-joints" class="btn btn-sm">🦴 關節動作肌群對照表</a>
+        <a href="#sec-safety" class="btn btn-sm">⚠️ 高風險安全警示</a>
+      </div>
+
+      <div class="theory-block" id="sec-figures">
+        <div class="section-heading">
+          <h2>第 1–3 章重點解剖與理論圖庫</h2>
+          <span style="font-size:13px; color:var(--text-muted);">點擊圖片可開啟高解析大圖燈箱；點擊肌群標籤可篩選動作</span>
+        </div>
+        <div class="theory-grid" id="theory-figures-grid"></div>
+      </div>
+
+      <div class="theory-block" id="sec-principles">
+        <div class="section-heading"><h2>皮拉提斯六大基礎原則與呼吸模式（第 1 章）</h2></div>
+        <div class="theory-grid" id="theory-principles-grid"></div>
+      </div>
+
+      <div class="theory-block" id="sec-posture">
+        <div class="section-heading"><h2>身體排列偏差與骨盆骨骼標記（第 2 章）</h2></div>
+        <div class="theory-grid" id="theory-posture-grid" style="margin-bottom:16px;"></div>
+        <div class="theory-grid" id="theory-landmarks-grid"></div>
+      </div>
+
+      <div class="theory-block" id="sec-cues">
+        <div class="section-heading"><h2>教學口令與動作意象庫（第 2 章）</h2></div>
+        <div class="theory-grid" id="theory-cues-grid"></div>
+      </div>
+
+      <div class="theory-block" id="sec-joints">
+        <div class="section-heading">
+          <h2>關節動作與主動／協同肌群對照表（第 3 章）</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="chip active" data-joint-region="">全部</button>
+            <button class="chip" data-joint-region="脊椎">脊椎</button>
+            <button class="chip" data-joint-region="下肢">下肢（附圖 3.3）</button>
+            <button class="chip" data-joint-region="上肢">上肢（附圖 3.4）</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="joint-table">
+            <thead>
+              <tr>
+                <th style="width:90px;">部位</th>
+                <th style="width:210px;">關節動作</th>
+                <th>主要肌肉 (Primary)</th>
+                <th>次要肌肉 (Secondary)</th>
+                <th style="width:110px;">對應圖表</th>
+              </tr>
+            </thead>
+            <tbody id="joint-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="theory-block" id="sec-safety">
+        <div class="section-heading"><h2>低骨密度與脊椎高風險動作警示（第 3 章）</h2></div>
+        <div id="safety-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROGRAM BUILDER -->
+    <section id="view-planner" class="view-section">
+      <div class="planner-layout">
+        <div class="planner-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <h2 style="margin:0; font-size:20px; color:var(--primary);">我的皮拉提斯排課單</h2>
+            <div class="no-print" style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="loadPreset('beginner')">套用：基礎入門 8 式</button>
+              <button class="btn btn-sm" onclick="loadPreset('intermediate')">套用：核心進階 10 式</button>
+              <button class="btn btn-sm" onclick="loadPreset('extension')">套用：伸背矯正 6 式</button>
+              <button class="btn btn-sm btn-primary" onclick="window.print()">🖨️ 列印課表</button>
+              <button class="btn btn-sm" onclick="exportProgramText()">📋 複製文字清單</button>
+              <button class="btn btn-sm" onclick="clearProgram()" style="color:var(--danger);">清空</button>
+            </div>
+          </div>
+          <div id="program-list"></div>
+        </div>
+
+        <aside class="planner-panel">
+          <h3 style="margin:0 0 12px 0; font-size:16px; color:var(--primary);">課表平衡與安全分析</h3>
+          <div id="program-analytics"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- EXERCISE DETAIL MODAL -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-title">動作名稱</h2>
+          <div id="modal-sub" style="font-size:12.5px; color:var(--text-muted);"></div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-sm" id="modal-prev">← 上一式</button>
+          <button class="btn btn-sm" id="modal-next">下一式 →</button>
+          <button class="btn btn-sm btn-primary" id="modal-add-plan">+ 加入課表</button>
+          <button class="btn btn-sm" id="modal-close" aria-label="關閉">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ZOOMABLE LIGHTBOX -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-toolbar">
+      <div id="lb-caption" style="font-weight:700; font-size:15px;"></div>
+      <div class="lightbox-controls">
+        <button class="lb-btn" id="lb-zoom-out">－ 縮小</button>
+        <span id="lb-zoom-label" style="min-width:52px; text-align:center; font-size:13px;">100%</span>
+        <button class="lb-btn" id="lb-zoom-in">＋ 放大</button>
+        <button class="lb-btn" id="lb-zoom-reset">重設</button>
+        <button class="lb-btn" id="lb-close" style="background:rgba(185,28,28,0.75); border-color:transparent;">✕ 關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="解剖圖放大檢視" />
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="theory_data.js"></script>
+  <script>
+    const IMG_DIR = "images/";
+    const QUICK_MUSCLES = ["腹直肌", "腹橫肌", "腹外斜肌", "豎脊肌", "臀大肌", "臀中肌", "大腿後肌群", "股四頭肌", "內收", "闊背肌", "前鋸肌", "髂腰肌"];
+
+    const state = {
+      tab: "exercises",
+      search: "",
+      chapter: "",
+      level: "",
+      direction: "",
+      role: "",
+      category: "",
+      muscle: "",
+      safeOnly: false,
+      jointRegion: "",
+      filtered: [...EXERCISES_DATA],
+      currentModalId: null,
+      program: JSON.parse(localStorage.getItem("pilates_program_v1") || "[]"),
+      lb: { scale: 1, tx: 0, ty: 0, dragging: false, sx: 0, sy: 0 }
+    };
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[s]));
+    }
+
+    function init() {
+      populateFilterOptions();
+      bindEvents();
+      applyFilters();
+      renderTheory();
+      renderProgram();
+    }
+
+    function populateFilterOptions() {
+      const fill = (id, key) => {
+        const sel = document.getElementById(id);
+        const vals = [...new Set(EXERCISES_DATA.map(d => d[key]).filter(Boolean))];
+        vals.forEach(v => {
+          const opt = document.createElement("option");
+          opt.value = v;
+          opt.textContent = v;
+          sel.appendChild(opt);
+        });
+      };
+      fill("f-chapter", "chapter");
+      fill("f-level", "level");
+      fill("f-direction", "direction");
+      fill("f-role", "role");
+      fill("f-category", "category");
+
+      const chipsBox = document.getElementById("muscle-chips");
+      QUICK_MUSCLES.forEach(m => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.textContent = m;
+        btn.dataset.muscle = m;
+        btn.addEventListener("click", () => {
+          state.muscle = state.muscle === m ? "" : m;
+          syncMuscleChips();
+          applyFilters();
+        });
+        chipsBox.appendChild(btn);
+      });
+    }
+
+    function syncMuscleChips() {
+      document.querySelectorAll("#muscle-chips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.muscle === state.muscle);
+      });
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      const searchInput = document.getElementById("global-search");
+      const searchClear = document.getElementById("search-clear");
+      searchInput.addEventListener("input", e => {
+        state.search = e.target.value.trim();
+        searchClear.style.display = state.search ? "block" : "none";
+        if (state.tab !== "exercises" && state.search) switchTab("exercises");
+        applyFilters();
+      });
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        state.search = "";
+        searchClear.style.display = "none";
+        applyFilters();
+      });
+
+      [["f-chapter", "chapter"], ["f-level", "level"], ["f-direction", "direction"], ["f-role", "role"], ["f-category", "category"]].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener("change", e => {
+          state[key] = e.target.value;
+          applyFilters();
+        });
+      });
+
+      document.getElementById("f-safe-only").addEventListener("change", e => {
+        state.safeOnly = e.target.checked;
+        applyFilters();
+      });
+
+      document.getElementById("btn-reset-filters").addEventListener("click", () => {
+        state.search = ""; state.chapter = ""; state.level = ""; state.direction = "";
+        state.role = ""; state.category = ""; state.muscle = ""; state.safeOnly = false;
+        document.getElementById("global-search").value = "";
+        document.getElementById("search-clear").style.display = "none";
+        ["f-chapter", "f-level", "f-direction", "f-role", "f-category"].forEach(id => document.getElementById(id).value = "");
+        document.getElementById("f-safe-only").checked = false;
+        syncMuscleChips();
+        applyFilters();
+      });
+
+      document.querySelectorAll("[data-joint-region]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.jointRegion = btn.dataset.jointRegion;
+          document.querySelectorAll("[data-joint-region]").forEach(b => b.classList.toggle("active", b === btn));
+          renderJointTable();
+        });
+      });
+
+      // Modal events
+      document.getElementById("modal-close").addEventListener("click", closeModal);
+      document.getElementById("detail-modal").addEventListener("click", e => {
+        if (e.target.id === "detail-modal") closeModal();
+      });
+      document.getElementById("modal-prev").addEventListener("click", () => stepModal(-1));
+      document.getElementById("modal-next").addEventListener("click", () => stepModal(1));
+      document.getElementById("modal-add-plan").addEventListener("click", () => {
+        if (state.currentModalId) toggleProgramItem(state.currentModalId);
+      });
+
+      // Lightbox events
+      document.getElementById("lb-close").addEventListener("click", closeLightbox);
+      document.getElementById("lb-zoom-in").addEventListener("click", () => adjustZoom(0.35));
+      document.getElementById("lb-zoom-out").addEventListener("click", () => adjustZoom(-0.35));
+      document.getElementById("lb-zoom-reset").addEventListener("click", resetLightboxZoom);
+      const stage = document.getElementById("lb-stage");
+      stage.addEventListener("wheel", e => {
+        e.preventDefault();
+        adjustZoom(e.deltaY < 0 ? 0.25 : -0.25);
+      }, { passive: false });
+      stage.addEventListener("dblclick", () => {
+        if (state.lb.scale > 1.05) resetLightboxZoom();
+        else { state.lb.scale = 2; updateLbTransform(); }
+      });
+      stage.addEventListener("mousedown", e => {
+        if (e.target.id === "lb-stage") return;
+        state.lb.dragging = true;
+        state.lb.sx = e.clientX - state.lb.tx;
+        state.lb.sy = e.clientY - state.lb.ty;
+        stage.classList.add("dragging");
+      });
+      window.addEventListener("mousemove", e => {
+        if (!state.lb.dragging) return;
+        state.lb.tx = e.clientX - state.lb.sx;
+        state.lb.ty = e.clientY - state.lb.sy;
+        updateLbTransform();
+      });
+      window.addEventListener("mouseup", () => {
+        state.lb.dragging = false;
+        stage.classList.remove("dragging");
+      });
+
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.getElementById("lightbox").classList.contains("open")) closeLightbox();
+          else if (document.getElementById("detail-modal").classList.contains("open")) closeModal();
+        } else if (document.getElementById("detail-modal").classList.contains("open") && !document.getElementById("lightbox").classList.contains("open")) {
+          if (e.key === "ArrowLeft") stepModal(-1);
+          if (e.key === "ArrowRight") stepModal(1);
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view-section").forEach(s => s.classList.toggle("active", s.id === `view-${tab}`));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterByMuscleFromTheory(muscleTerm) {
+      state.muscle = muscleTerm;
+      state.search = "";
+      document.getElementById("global-search").value = "";
+      document.getElementById("search-clear").style.display = "none";
+      syncMuscleChips();
+      applyFilters();
+      switchTab("exercises");
+    }
+
+    function applyFilters() {
+      const q = state.search.toLowerCase();
+      state.filtered = EXERCISES_DATA.filter(ex => {
+        if (state.chapter && ex.chapter !== state.chapter) return false;
+        if (state.level && ex.level !== state.level) return false;
+        if (state.direction && ex.direction !== state.direction) return false;
+        if (state.role && ex.role !== state.role) return false;
+        if (state.category && ex.category !== state.category) return false;
+        if (state.safeOnly && ex.contraindication) return false;
+        if (state.muscle) {
+          const mBlob = [...(ex.targeted_muscles || []), ...(ex.accompanying_muscles || [])].join(" ");
+          if (!mBlob.includes(state.muscle)) return false;
+        }
+        if (q) {
+          const blob = [
+            ex.id, ex.name_zh, ex.name_en, ex.chapter, ex.category, ex.direction,
+            ...(ex.targeted_muscles || []), ...(ex.accompanying_muscles || []),
+            ...(ex.cues || []), ex.notes || ""
+          ].join(" ").toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+      renderExercises();
+    }
+
+    function renderExercises() {
+      const grid = document.getElementById("exercises-grid");
+      document.getElementById("result-count").textContent = state.filtered.length;
+      const hint = document.getElementById("active-filter-hint");
+      hint.textContent = state.muscle ? `（已篩選肌群：「${state.muscle}」）` : "";
+
+      if (!state.filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">找不到符合條件的動作，請試著放寬篩選條件或清除搜尋關鍵字。</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.filtered.map(ex => {
+        const inPlan = state.program.includes(ex.id);
+        const musclesText = (ex.targeted_muscles || []).join(" ");
+        return `
+          <article class="ex-card">
+            <div class="ex-thumb" onclick="openLightbox('${IMG_DIR}${esc(ex.image)}', '${esc(ex.name_zh)} (${esc(ex.name_en)}) · p.${ex.page}')">
+              <img src="${IMG_DIR}${esc(ex.image)}" alt="${esc(ex.name_zh)}" loading="lazy" />
+              <span class="ex-page-tag">${esc(ex.id.toUpperCase())} · p.${ex.page}</span>
+              ${ex.contraindication ? `<span class="ex-warn-tag" title="${esc(ex.contraindication)}">⚠️ 注意禁忌</span>` : ""}
+              <span class="ex-zoom-hint">🔍 放大解剖圖</span>
+            </div>
+            <div class="ex-body">
+              <div class="ex-badges">
+                <span class="pill pill-level-${esc(ex.level)}">${esc(ex.level)}</span>
+                <span class="pill pill-dir">${esc(ex.direction)}</span>
+                <span class="pill">${esc(ex.role)}</span>
+              </div>
+              <h3 class="ex-title" onclick="openModal('${esc(ex.id)}')">${esc(ex.name_zh)}</h3>
+              <div class="ex-subtitle">${esc(ex.name_en)} · ${esc(ex.chapter.split(" ")[0] + " " + ex.chapter.split(" ")[1])}</div>
+              <div class="ex-muscles-preview">${esc(musclesText)}</div>
+              <div class="ex-actions">
+                <button class="btn btn-sm btn-primary" onclick="openModal('${esc(ex.id)}')">詳細解說</button>
+                <button class="btn btn-sm ${inPlan ? "btn-accent" : ""}" onclick="toggleProgramItem('${esc(ex.id)}')">${inPlan ? "✓ 已在課表" : "＋ 加入課表"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const ex = EXERCISES_DATA.find(d => d.id === id);
+      if (!ex) return;
+      state.currentModalId = id;
+      document.getElementById("modal-title").textContent = `${ex.name_zh}（${ex.name_en}）`;
+      document.getElementById("modal-sub").textContent = `${ex.chapter} · 第 ${ex.page} 頁 · ${ex.level} · ${ex.direction} · ${ex.role}`;
+
+      const inPlan = state.program.includes(id);
+      const addBtn = document.getElementById("modal-add-plan");
+      addBtn.textContent = inPlan ? "✓ 已加入課表（點擊移除）" : "＋ 加入排課表";
+      addBtn.className = `btn btn-sm ${inPlan ? "btn-accent" : "btn-primary"}`;
+
+      const listHtml = arr => arr && arr.length ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
+      const body = document.getElementById("modal-body");
+      body.innerHTML = `
+        <div class="modal-figure-panel">
+          <div class="modal-figure-frame" onclick="openLightbox('${IMG_DIR}${esc(ex.image)}', '${esc(ex.name_zh)} (${esc(ex.name_en)}) · p.${ex.page}')">
+            <img src="${IMG_DIR}${esc(ex.image)}" alt="${esc(ex.name_zh)}" />
+            <div style="margin-top:8px; font-size:12px; color:var(--primary); font-weight:600;">🔍 點擊圖片進入大圖燈箱（支援滾輪放大與拖曳檢視肌群標示）</div>
+          </div>
+          ${ex.contraindication ? `<div class="callout-box callout-warn" style="margin-top:12px;"><strong>⚠️ 禁忌與高風險提醒：</strong>${esc(ex.contraindication)}</div>` : ""}
+        </div>
+        <div>
+          <div class="detail-section">
+            <h4>目標肌肉 (Targeted Muscles)</h4>
+            ${listHtml(ex.targeted_muscles)}
+          </div>
+          <div class="detail-section">
+            <h4>陪同肌肉 (Accompanying Muscles)</h4>
+            ${listHtml(ex.accompanying_muscles)}
+          </div>
+          <div class="detail-section">
+            <h4>動作執行步驟 (Execution)</h4>
+            ${listHtml(ex.execution)}
+          </div>
+          <div class="detail-section">
+            <h4>技巧引導 (Technique Cues)</h4>
+            ${listHtml(ex.cues)}
+          </div>
+          ${ex.imagery ? `<div class="callout-box callout-imagery"><strong>💡 想像運用 (Imagery)：</strong>${esc(ex.imagery)}</div>` : ""}
+          ${ex.notes ? `<div class="detail-section"><h4>運動註解 (Exercise Notes)</h4><div class="callout-box callout-note">${esc(ex.notes)}</div></div>` : ""}
+          ${ex.modification ? `<div class="detail-section"><h4>調整修正 (Modification)</h4><div class="callout-box callout-note">${esc(ex.modification)}</div></div>` : ""}
+          ${ex.variation ? `<div class="detail-section"><h4>變化式 (Variation)</h4><div class="callout-box callout-note">${esc(ex.variation)}</div></div>` : ""}
+        </div>
+      `;
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("detail-modal").classList.remove("open");
+    }
+
+    function stepModal(delta) {
+      const list = state.filtered.length ? state.filtered : EXERCISES_DATA;
+      const idx = list.findIndex(d => d.id === state.currentModalId);
+      if (idx === -1) return;
+      const next = list[(idx + delta + list.length) % list.length];
+      openModal(next.id);
+    }
+
+    /* Lightbox */
+    function openLightbox(src, caption) {
+      document.getElementById("lb-img").src = src;
+      document.getElementById("lb-caption").textContent = caption || "";
+      resetLightboxZoom();
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    function adjustZoom(delta) {
+      state.lb.scale = Math.max(0.75, Math.min(4.0, +(state.lb.scale + delta).toFixed(2)));
+      if (state.lb.scale <= 1) { state.lb.tx = 0; state.lb.ty = 0; }
+      updateLbTransform();
+    }
+    function resetLightboxZoom() {
+      state.lb.scale = 1; state.lb.tx = 0; state.lb.ty = 0;
+      updateLbTransform();
+    }
+    function updateLbTransform() {
+      document.getElementById("lb-img").style.transform = `translate(${state.lb.tx}px, ${state.lb.ty}px) scale(${state.lb.scale})`;
+      document.getElementById("lb-zoom-label").textContent = `${Math.round(state.lb.scale * 100)}%`;
+    }
+
+    /* Theory & Anatomy Tab */
+    function renderTheory() {
+      // 1. Key Figures
+      document.getElementById("theory-figures-grid").innerHTML = (THEORY_FIGURES || []).map(fig => `
+        <article class="theory-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill pill-dir">${esc(fig.chapter)}</span>
+            <button class="btn btn-sm" onclick="openLightbox('${IMG_DIR}${esc(fig.image)}', '${esc(fig.title)}')">🔍 放大檢視</button>
+          </div>
+          <h3>${esc(fig.title)}</h3>
+          <div class="theory-fig-box" onclick="openLightbox('${IMG_DIR}${esc(fig.image)}', '${esc(fig.title)}')">
+            <img src="${IMG_DIR}${esc(fig.image)}" alt="${esc(fig.title)}" loading="lazy" />
+          </div>
+          <p>${esc(fig.description)}</p>
+          <div>${(fig.related_muscles || []).map(m => `<span class="muscle-link" onclick="filterByMuscleFromTheory('${esc(m)}')">${esc(m)}</span>`).join("")}</div>
+        </article>
+      `).join("");
+
+      // 2. Principles
+      document.getElementById("theory-principles-grid").innerHTML = THEORY_PRINCIPLES.map(item => `
+        <article class="theory-card">
+          <div><span class="pill ${item.type === "breathing" ? "pill-dir" : ""}">${item.type === "breathing" ? "呼吸模式" : "六大原則"}</span></div>
+          <h3>${esc(item.title)}</h3>
+          <p><strong>${esc(item.summary)}</strong></p>
+          <p>${esc(item.details)}</p>
+          ${item.image ? `
+            <div class="theory-fig-box" onclick="openLightbox('${IMG_DIR}${esc(item.image)}', '${esc(item.title)}')">
+              <img src="${IMG_DIR}${esc(item.image)}" alt="${esc(item.title)}" loading="lazy" />
+              <div class="theory-fig-cap">🔍 點擊放大對照解剖圖</div>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+
+      // 3. Posture & Pelvic Landmarks
+      document.getElementById("theory-posture-grid").innerHTML = POSTURE_DEVIATIONS.map(p => `
+        <article class="theory-card">
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.description)}</p>
+          <ul style="margin:0; padding-left:18px; font-size:13px; color:var(--text-muted);">
+            ${p.checkpoints.map(c => `<li>${esc(c)}</li>`).join("")}
+          </ul>
+          ${p.image ? `
+            <div class="theory-fig-box" onclick="openLightbox('${IMG_DIR}${esc(p.image)}', '${esc(p.title)}')">
+              <img src="${IMG_DIR}${esc(p.image)}" alt="${esc(p.title)}" loading="lazy" />
+              <div class="theory-fig-cap">🔍 圖 2.10 理想站姿與偏移</div>
+            </div>
+          ` : ""}
+          ${p.target_muscles_to_filter && p.target_muscles_to_filter.length ? `
+            <div style="margin-top:auto; padding-top:6px;">
+              ${p.target_muscles_to_filter.map(m => `<span class="muscle-link" onclick="filterByMuscleFromTheory('${esc(m)}')">篩選「${esc(m)}」動作 →</span>`).join("")}
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+
+      document.getElementById("theory-landmarks-grid").innerHTML = PELVIC_LANDMARKS.map(lm => `
+        <article class="theory-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill">骨盆骨骼標記</span>
+            ${lm.image ? `<button class="btn btn-sm" onclick="openLightbox('${IMG_DIR}${esc(lm.image)}', '${esc(lm.name)}（圖 2.8）')">🔍 查看圖 2.8</button>` : ""}
+          </div>
+          <h3>${esc(lm.name)}</h3>
+          <p>${esc(lm.how_to_find)}</p>
+        </article>
+      `).join("");
+
+      // 4. Cues
+      document.getElementById("theory-cues-grid").innerHTML = CUES_LIBRARY.map(c => `
+        <article class="theory-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pill pill-dir">${esc(c.id.toUpperCase())}</span>
+            ${c.image ? `<button class="btn btn-sm" onclick="openLightbox('${IMG_DIR}${esc(c.image)}', '圖 2.11 肩胛骨動作')">🔍 查看圖 2.11</button>` : ""}
+          </div>
+          <h3>「${esc(c.cue)}」</h3>
+          <p><strong>目的：</strong>${esc(c.purpose)}</p>
+          <p><strong>意象：</strong>${esc(c.imagery)}</p>
+          ${c.image ? `
+            <div class="theory-fig-box" onclick="openLightbox('${IMG_DIR}${esc(c.image)}', '圖 2.11 肩胛骨動作')">
+              <img src="${IMG_DIR}${esc(c.image)}" alt="肩胛骨動作圖 2.11" loading="lazy" />
+            </div>
+          ` : ""}
+          <div>${(c.related_muscles || []).map(m => `<span class="muscle-link" onclick="filterByMuscleFromTheory('${esc(m)}')">${esc(m)}</span>`).join("")}</div>
+        </article>
+      `).join("");
+
+      renderJointTable();
+
+      // 5. High-Risk Safety
+      const safetyBox = document.getElementById("safety-container");
+      safetyBox.innerHTML = `
+        <div class="callout-box callout-warn">
+          <strong>${esc(HIGH_RISK_SAFETY.warning_title)}</strong><br/>
+          ${esc(HIGH_RISK_SAFETY.description)}
+        </div>
+        <div class="theory-grid">
+          ${HIGH_RISK_SAFETY.exercises.map(se => {
+            const matched = EXERCISES_DATA.find(ex => ex.page === se.page || ex.name_zh.includes(se.name_zh));
+            return `
+              <article class="theory-card">
+                <div style="display:flex; justify-content:space-between;">
+                  <span class="pill pill-level-進階">p.${se.page}</span>
+                  ${matched ? `<button class="btn btn-sm btn-primary" onclick="openModal('${esc(matched.id)}')">開啟動作解說</button>` : ""}
+                </div>
+                <h3>${esc(se.name_zh)} (${esc(se.name_en)})</h3>
+                <p style="color:var(--danger);"><strong>風險類型：</strong>${esc(se.risk_type)}</p>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderJointTable() {
+      const rows = JOINT_MUSCLE_MAP.filter(r => !state.jointRegion || r.region === state.jointRegion);
+      const tbody = document.getElementById("joint-table-body");
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="pill pill-dir">${esc(r.region)}</span></td>
+          <td><strong>${esc(r.movement)}</strong></td>
+          <td>${(r.primary || []).map(m => `<span class="muscle-link" onclick="filterByMuscleFromTheory('${esc(m.replace(/（.*?）/g, ""))}')">${esc(m)}</span>`).join("")}</td>
+          <td>${(r.secondary || []).map(m => `<span class="muscle-link" style="background:var(--surface-alt); color:var(--text);" onclick="filterByMuscleFromTheory('${esc(m.replace(/（.*?）/g, ""))}')">${esc(m)}</span>`).join("")}</td>
+          <td>${r.image ? `<button class="btn btn-sm" onclick="openLightbox('${IMG_DIR}${esc(r.image)}', '${esc(r.region)}主要肌肉圖')">🖼️ ${r.image === "fig3-3.jpg" ? "圖 3.3" : "圖 3.4"}</button>` : "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* Program Builder */
+    function saveProgram() {
+      localStorage.setItem("pilates_program_v1", JSON.stringify(state.program));
+    }
+
+    function toggleProgramItem(id) {
+      const idx = state.program.indexOf(id);
+      if (idx === -1) state.program.push(id);
+      else state.program.splice(idx, 1);
+      saveProgram();
+      renderExercises();
+      renderProgram();
+      if (state.currentModalId === id && document.getElementById("detail-modal").classList.contains("open")) {
+        openModal(id);
+      }
+    }
+
+    function moveProgramItem(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= state.program.length) return;
+      const [item] = state.program.splice(idx, 1);
+      state.program.splice(target, 0, item);
+      saveProgram();
+      renderProgram();
+    }
+
+    function clearProgram() {
+      state.program = [];
+      saveProgram();
+      renderExercises();
+      renderProgram();
+    }
+
+    function loadPreset(type) {
+      const presets = {
+        beginner: ["ch4-01", "ch4-02", "ch4-03", "ch4-04", "ch4-05", "ch4-06", "ch4-08", "ch9-01"],
+        intermediate: ["ch4-01", "ch5-01", "ch5-02", "ch5-04", "ch5-05", "ch5-07", "ch5-08", "ch6-01", "ch7-01", "ch9-02"],
+        extension: ["ch4-08", "ch9-01", "ch9-02", "ch9-03", "ch9-04", "ch9-06"]
+      };
+      state.program = [...(presets[type] || [])];
+      saveProgram();
+      renderExercises();
+      renderProgram();
+    }
+
+    function exportProgramText() {
+      if (!state.program.length) return alert("課表目前為空，請先加入動作。");
+      const lines = state.program.map((id, i) => {
+        const ex = EXERCISES_DATA.find(d => d.id === id);
+        return ex ? `${i + 1}. ${ex.name_zh} (${ex.name_en}) [p.${ex.page} · ${ex.level} · ${ex.direction}]` : "";
+      }).filter(Boolean);
+      const text = "【皮拉提斯解剖學 排課清單】\n" + lines.join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("已複製排課文字清單至剪貼簿！"));
+      } else {
+        prompt("請複製以下排課清單：", text);
+      }
+    }
+
+    function renderProgram() {
+      document.getElementById("tab-count-plan").textContent = state.program.length;
+      const listBox = document.getElementById("program-list");
+      const analyticsBox = document.getElementById("program-analytics");
+      const items = state.program.map(id => EXERCISES_DATA.find(d => d.id === id)).filter(Boolean);
+
+      if (!items.length) {
+        listBox.innerHTML = `<div class="empty-state">目前尚未加入任何動作。<br/>可到「動作圖鑑」挑選動作，或點擊上方按鈕套用範本課程。</div>`;
+        analyticsBox.innerHTML = `<p style="font-size:13px; color:var(--text-muted);">加入動作後，這裡會即時顯示脊椎動作方向分佈與高風險安全提示。</p>`;
+        return;
+      }
+
+      listBox.innerHTML = items.map((ex, idx) => `
+        <div class="program-item">
+          <strong style="min-width:24px; color:var(--primary);">${idx + 1}.</strong>
+          <img src="${IMG_DIR}${esc(ex.image)}" alt="${esc(ex.name_zh)}" onclick="openLightbox('${IMG_DIR}${esc(ex.image)}', '${esc(ex.name_zh)}')" />
+          <div class="program-item-info">
+            <div class="program-item-title" onclick="openModal('${esc(ex.id)}')">${esc(ex.name_zh)} <span style="font-weight:400; color:var(--text-muted);">(${esc(ex.name_en)})</span></div>
+            <div class="program-item-meta">${esc(ex.level)} · ${esc(ex.direction)} · ${esc(ex.role)} · p.${ex.page} ${ex.contraindication ? "· ⚠️ 有禁忌提醒" : ""}</div>
+          </div>
+          <div class="no-print" style="display:flex; gap:4px;">
+            <button class="btn btn-sm" onclick="moveProgramItem(${idx}, -1)" title="上移">↑</button>
+            <button class="btn btn-sm" onclick="moveProgramItem(${idx}, 1)" title="下移">↓</button>
+            <button class="btn btn-sm" onclick="toggleProgramItem('${esc(ex.id)}')" style="color:var(--danger);" title="移除">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      const dirCounts = { "屈曲": 0, "伸直": 0, "側彎": 0, "旋轉": 0, "穩定": 0 };
+      let warnCount = 0;
+      items.forEach(ex => {
+        if (dirCounts[ex.direction] !== undefined) dirCounts[ex.direction]++;
+        if (ex.contraindication) warnCount++;
+      });
+      const total = items.length;
+      const missingDirs = Object.entries(dirCounts).filter(([, v]) => v === 0).map(([k]) => k);
+
+      analyticsBox.innerHTML = `
+        <p style="font-size:13.5px; margin-top:0;">共計 <strong>${total}</strong> 個動作</p>
+        ${Object.entries(dirCounts).map(([dir, cnt]) => {
+          const pct = Math.round((cnt / total) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-label"><span>${dir}</span><span>${cnt} 式 (${pct}%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join("")}
+        ${missingDirs.length ? `<div class="callout-box callout-imagery" style="margin-top:12px;">💡 平衡建議：目前課表尚未包含「<strong>${missingDirs.join("、")}</strong>」方向動作。</div>` : `<div class="callout-box callout-imagery" style="margin-top:12px;">✅ 脊椎五向動作（屈曲/伸直/側彎/旋轉/穩定）皆已涵蓋！</div>`}
+        ${warnCount ? `<div class="callout-box callout-warn">⚠️ 本課表含 <strong>${warnCount}</strong> 個高風險／禁忌提醒動作，請依學員骨密度與頸腰狀況評估是否改用修正版。</div>` : `<div class="callout-box callout-note">🛡️ 本課表不含高風險禁忌動作。</div>`}
+      `;
+    }
+
+    init();
+  </script>
+</body>
+</html>
