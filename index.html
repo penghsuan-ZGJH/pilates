@@ -1288,7 +1288,7 @@
     /* Theory & Anatomy Tab */
     function renderTheory() {
       // 1. Key Figures
-      document.getElementById("theory-figures-grid").innerHTML = (THEORY_FIGURES || []).map(fig => `
+      document.getElementById("theory-figures-grid").innerHTML = (typeof THEORY_FIGURES !== "undefined" ? THEORY_FIGURES : []).map(fig => `
         <article class="theory-card">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span class="pill pill-dir">${esc(fig.chapter)}</span>
